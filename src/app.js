@@ -1,0 +1,22 @@
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
+const propiedadesRoutes = require('./routes/propiedadesRoutes');
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+
+app.use('/api/v1', propiedadesRoutes);
+
+app.get('/api/v1', (req, res) => {
+  res.json({ mensaje: 'API de gestión de propiedades en funcionamiento' });
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor iniciado en el puerto ${PORT}. Accede a http://localhost:${PORT}/api/v1`);
+});
